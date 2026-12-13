@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VisualEngine Lab — Context Rot &amp; Softmax Attention Lab</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- MINIMAL EDITORIAL HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">VE</div>
+      <span class="brand-title">Context Rot Lab</span>
+    </div>
+
+    <div class="presets-bar">
+      <button class="preset-btn active" data-preset="1">1 · 128K Illusion</button>
+      <button class="preset-btn" data-preset="2">2 · Softmax Budget</button>
+      <button class="preset-btn" data-preset="3">3 · Lost in Middle</button>
+      <button class="preset-btn danger" data-preset="4">4 · 4 Distractors</button>
+      <button class="preset-btn fix" data-preset="5">5 · Compact &amp; Pin</button>
+    </div>
+
+    <div class="topbar-right">
+      <button class="icon-btn" id="btnFocus" title="Cycle F1-F4 Camera Spotlight">F1 Overview</button>
+      <button class="icon-btn" id="btnVertical" title="Switch 9:16 Vertical Shorts View [V]">9:16 View</button>
+      <button class="icon-btn" id="btnClean" title="Clean Record Mode [R]">Clean [R]</button>
+    </div>
+  </header>
+
+  <!-- 16:9 MAIN STAGE -->
+  <main class="app-shell">
+    <!-- LEFT HERO STAGE -->
+    <section class="left-col">
+      <div class="story-header">
+        <div>
+          <div class="story-kicker" id="storyKicker">EXPERIMENT 01 · TRANSFORMER ATTENTION MICROSCOPE</div>
+          <div class="story-headline" id="storyHeadline">128K Tokens In — Why One Clear Rule Silently Breaks</div>
+          <div class="story-sub" id="storySub">Drag the green EUR rule inside the window or stretch context length to watch Softmax dilution live</div>
+        </div>
+        <div class="window-pill" id="windowPill">2,000 / 1,000,000 tok</div>
+      </div>
+
+      <!-- HERO CARD: CONTEXT RIBBON + CURVED ATTENTION BEAMS + FIXED 100% SOFTMAX BUDGET -->
+      <div class="hero-card">
+        <div class="card-top">
+          <div class="card-title">Live Softmax Attention Beams &amp; Context Window</div>
+          <div class="legend-row">
+            <span class="leg-item"><span class="leg-dot" style="background:#334155"></span>Attention Sink</span>
+            <span class="leg-item"><span class="leg-dot" style="background:#047857"></span>Rule (EUR €)</span>
+            <span class="leg-item"><span class="leg-dot" style="background:#f59e0b"></span>Distractor (USD $)</span>
+            <span class="leg-item"><span class="leg-dot" style="background:#d6d2c8"></span>Chat Noise</span>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="attentionCanvas"></canvas>
+        </div>
+
+        <div class="budget-wrap">
+          <div class="budget-head">
+            <span>FIXED SOFTMAX ATTENTION BUDGET (Σ αᵢ = 100.0%)</span>
+            <span id="budgetSummary">Rule 69.3% · Sink 27.9% · Noise 2.8%</span>
+          </div>
+          <div class="budget-bar">
+            <div class="b-seg b-sink" id="segSink" style="width:28%">28%</div>
+            <div class="b-seg b-needle" id="segNeedle" style="width:69%">69%</div>
+            <div class="b-seg b-dist" id="segDist" style="width:0%"></div>
+            <div class="b-seg b-noise" id="segNoise" style="width:3%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM CARD: STANFORD LOST-IN-THE-MIDDLE LIVE U-CURVE -->
+      <div class="curve-card">
+        <div class="card-top">
+          <div class="card-title">Positional Recall Curve (Lost in the Middle · Liu et al.)</div>
+          <div class="curve-meta" id="curveMeta">RULE DEPTH: 8% (PRIMACY EDGE)</div>
+        </div>
+        <div class="curve-wrap">
+          <canvas id="uCurveCanvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT INSPECTOR PANEL -->
+    <section class="right-col">
+      <div class="panel">
+        <div class="verdict-row">
+          <span class="card-title">Live Model Response</span>
+          <span class="verdict-pill" id="verdictPill">OBEYS RULE · EUR (€)</span>
+        </div>
+
+        <div class="recall-box" id="recallBox">
+          <div>
+            <div class="recall-label">Rule Recall Accuracy</div>
+            <div style="font-size:11.5px;color:var(--graphite);margin-top:3px;" id="recallSub">Target: Billing MUST be EUR (€)</div>
+          </div>
+          <div class="recall-num" id="recallNum">96%</div>
+        </div>
+
+        <div class="output-card">
+          <div class="output-cap">
+            <span>LLM OUTPUT · INVOICE.JSON</span>
+            <span id="outputStatusTag" style="color:#34d399;">✓ RULE FOLLOWED</span>
+          </div>
+          <div>{</div>
+          <div>&nbsp;&nbsp;<span class="json-key">"customer"</span>: "Acme_EU",</div>
+          <div>&nbsp;&nbsp;<span class="json-key">"amount"</span>: 4200,</div>
+          <div>&nbsp;&nbsp;<span class="json-key">"currency"</span>: <span id="jsonCurrency" class="json-val-ok">"EUR (€)"</span></div>
+          <div>}</div>
+        </div>
+
+        <div class="formula-card">
+          <div class="formula-title">Live Softmax Equation Proof</div>
+          <div class="formula-main" id="formulaMain">α(Rule) = e^9.45 / Σ e^sⱼ = 69.3%</div>
+          <div class="formula-grid">
+            <div>Rule Signal: <span class="f-green" id="mNeedle">69.3%</span></div>
+            <div>Attention Sink: <span class="f-slate" id="mSink">27.9%</span></div>
+            <div>Distractors: <span class="f-amber" id="mDist">0.0%</span></div>
+            <div>Noise Floor: <span id="mNoise">2.8%</span></div>
+          </div>
+        </div>
+
+        <div class="controls-stack">
+          <div class="ctrl-row">
+            <div class="ctrl-head">
+              <span>Context Length (Tokens)</span>
+              <span class="ctrl-val" id="valContext">2K tokens</span>
+            </div>
+            <input type="range" id="sliderContext" min="2" max="128" step="1" value="2" />
+          </div>
+
+          <div class="ctrl-row">
+            <div class="ctrl-head">
+              <span>Rule Position in Chat</span>
+              <span class="ctrl-val" id="valDepth">8% (Start)</span>
+            </div>
+            <input type="range" id="sliderDepth" min="4" max="96" step="1" value="8" />
+          </div>
+
+          <div class="ctrl-row">
+            <div class="ctrl-head">
+              <span>Plausible Distractors (Old USD Turns)</span>
+              <span class="ctrl-val" id="valDist">0 distractors</span>
+            </div>
+            <input type="range" id="sliderDist" min="0" max="4" step="1" value="0" />
+          </div>
+
+          <div class="btn-row">
+            <button class="action-btn active-toggle" id="btnCoherent" title="Chroma 2025: coherent chat rots faster than shuffled noise">Haystack: Coherent</button>
+            <button class="action-btn primary" id="btnCompact" title="Prune distractors, compact history to 4K, pin rule to edge">✦ Compact &amp; Pin</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- NATIVE 9:16 VERTICAL SHORTS STAGE -->
+  <section class="vertical-stage">
+    <div class="phone-frame">
+      <div class="v-header">
+        <div class="v-eyebrow">VISUALENGINE LAB · CONTEXT ROT</div>
+        <div class="v-title-1" id="vTitle1">WHY AI GETS DUMBER</div>
+        <div class="v-title-2" id="vTitle2">IN LONG CHATS</div>
+      </div>
+
+      <div class="v-hero-card ok" id="vHeroCard">
+        <div class="v-card-meta">
+          <span id="vCtxBadge">CONTEXT: 2K TOKENS</span>
+          <span id="vDistBadge">0 DISTRACTORS</span>
+        </div>
+        <canvas id="attentionCanvasVertical"></canvas>
+        <div class="v-budget-bar">
+          <div class="b-seg b-sink" id="vSegSink" style="width:28%">SINK</div>
+          <div class="b-seg b-needle" id="vSegNeedle" style="width:69%">RULE 69%</div>
+          <div class="b-seg b-dist" id="vSegDist" style="width:0%"></div>
+          <div class="b-seg b-noise" id="vSegNoise" style="width:3%"></div>
+        </div>
+      </div>
+
+      <div class="v-output-row">
+        <div class="v-out-card">
+          <div class="v-out-label">AI OUTPUT (RULE = EUR €)</div>
+          <div class="v-out-val" id="vOutVal">✓ "EUR (€)"</div>
+        </div>
+        <div class="v-recall-card" id="vRecallCard">
+          <div class="v-recall-lbl">RECALL</div>
+          <div class="v-recall-pct" id="vRecallPct">96%</div>
+        </div>
+      </div>
+
+      <div class="v-caption-zone"></div>
+    </div>
+  </section>
+
+  <script src="attention-engine.js"></script>
+  <script src="sfx-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
