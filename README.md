@@ -4,6 +4,9 @@ An interactive browser laboratory visualizing **why LLMs get dumber in long chat
 
 Built for **VisualEngine Lab** (Episode A7: *Why AI Gets Dumber in Long Chats — Context Rot Visualized*).
 
+- **Live Interactive Demo**: https://smilingstar12080409.github.io/context-rot-lab/
+- **YouTube Walkthrough (4 min)**: https://youtu.be/_PvwHsEZf_U
+
 ## What You Can Test Live
 1. **128K Softmax Dilution**: Stretch a clean 2K chat to 128K tokens (less than 15% of a 1M window) and watch a fixed `Σ = 100%` Softmax attention budget starve a critical rule (`Currency = EUR`) until output silently flips to `USD`.
 2. **Attention Sinks (Xiao et al., MIT StreamingLLM)**: Observe initial-token sinks absorbing ~25–35% of Softmax probability mass as a numerical pressure valve.
